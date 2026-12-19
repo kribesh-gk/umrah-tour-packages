@@ -1,3 +1,16 @@
+import heroMakkahImg from '../assets/images/hero_umrah_pilgrims_1797520308139.jpg';
+import madinahCourtyardImg from '../assets/images/madinah_courtyard_pilgrims_1797520305948.jpg';
+import haramainTrainImg from '../assets/images/haramain_train_travelers_1797520305870.jpg';
+import standardHotelImg from '../assets/images/standard_hotel_madinah_1797520687518.jpg';
+import deluxeHotelImg from '../assets/images/deluxe_hotel_makkah_1797520686831.jpg';
+import ziyaratGroupImg from '../assets/images/umrah_ziyarat_group_1797520686028.jpg';
+import makkahTwilightImg from '../assets/images/makkah_dua_twilight_1797520687949.jpg';
+import boardingFamilyImg from '../assets/images/saudia_boarding_family_1797687694214.jpg';
+import madinahSunsetImg from '../assets/images/madinah_green_dome_sunset_1797687694107.jpg';
+import rawdahArchesImg from '../assets/images/rawdah_islamic_arches_1797687694287.jpg';
+import datesZamzamImg from '../assets/images/dates_zamzam_hospitality_1797687693416.jpg';
+import familyPortraitImg from '../assets/images/pilgrim_portrait_family_1797687695780.jpg';
+
 export type PackageTierId = 'standard' | 'deluxe';
 export type RoomOccupancyId = 'quad' | 'triple' | 'double' | 'single';
 export type PaymentMethodId = 'full' | 'tabby' | 'tamara';
@@ -65,18 +78,18 @@ export interface PilgrimStory {
 }
 
 export const PILGRIM_IMAGES = {
-  heroMakkah: '/src/assets/images/hero_umrah_pilgrims_1797520308139.jpg',
-  madinahCourtyard: '/src/assets/images/madinah_courtyard_pilgrims_1797520305948.jpg',
-  haramainTrain: '/src/assets/images/haramain_train_travelers_1797520305870.jpg',
-  standardHotel: '/src/assets/images/standard_hotel_madinah_1797520687518.jpg',
-  deluxeHotel: '/src/assets/images/deluxe_hotel_makkah_1797520686831.jpg',
-  ziyaratGroup: '/src/assets/images/umrah_ziyarat_group_1797520686028.jpg',
-  makkahTwilight: '/src/assets/images/makkah_dua_twilight_1797520687949.jpg',
-  boardingFamily: '/src/assets/images/saudia_boarding_family_1797687694214.jpg',
-  madinahSunset: '/src/assets/images/madinah_green_dome_sunset_1797687694107.jpg',
-  rawdahArches: '/src/assets/images/rawdah_islamic_arches_1797687694287.jpg',
-  datesZamzam: '/src/assets/images/dates_zamzam_hospitality_1797687693416.jpg',
-  familyPortrait: '/src/assets/images/pilgrim_portrait_family_1797687695780.jpg',
+  heroMakkah: heroMakkahImg,
+  madinahCourtyard: madinahCourtyardImg,
+  haramainTrain: haramainTrainImg,
+  standardHotel: standardHotelImg,
+  deluxeHotel: deluxeHotelImg,
+  ziyaratGroup: ziyaratGroupImg,
+  makkahTwilight: makkahTwilightImg,
+  boardingFamily: boardingFamilyImg,
+  madinahSunset: madinahSunsetImg,
+  rawdahArches: rawdahArchesImg,
+  datesZamzam: datesZamzamImg,
+  familyPortrait: familyPortraitImg,
 };
 
 export const DAY_BY_DAY_ITINERARY: ItineraryDay[] = [
