@@ -10,7 +10,6 @@ import {
 } from 'lucide-react';
 import {
   PackageTierId,
-  PaymentMethodId,
   PILGRIM_IMAGES,
   RoomOccupancyId,
   UMRAH_PACKAGES,
@@ -23,7 +22,6 @@ interface HeroSectionProps {
   adults: number;
   childrenWithoutBed: number;
   infants: number;
-  paymentMethod: PaymentMethodId;
   submittedInquiry: SavedInquiry | null;
   onTierChange: (tier: PackageTierId) => void;
   onAdultsChange: (value: number) => void;
@@ -45,7 +43,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   adults,
   childrenWithoutBed,
   infants,
-  paymentMethod,
   submittedInquiry,
   onTierChange,
   onAdultsChange,
@@ -72,8 +69,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     childrenWithoutBed * activePackage.childWithoutBedAed +
     infants * activePackage.infantAed;
 
-  const installmentAed = Math.round(totalAed / 4);
-
   const handleQuickSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const nextErrors: Record<string, string> = {};
@@ -93,7 +88,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     onQuickRegister({
       fullName: fullName.trim(),
       phone: phone.trim(),
-      email: email.trim() || 'pending@umrah2027.ae',
+      email: email.trim() || 'pending@umrahuae.ae',
     });
   };
 
@@ -119,26 +114,26 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
         <div className="relative mx-auto max-w-[1200px] px-6 py-12 lg:py-16">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
-            {/* Left Column: High-Impact Ad Headline & Value Proposition */}
+            {/* Left Column: SEO-Focused Ad Headline & Value Proposition */}
             <div className="lg:col-span-7 text-white">
               <div className="flex flex-wrap items-center gap-2 text-xs font-semibold tracking-wide text-[#F9DC8E]">
-                <span>New Year 2027</span>
+                <span>Umrah Packages from Dubai &amp; UAE</span>
                 <span aria-hidden="true">·</span>
-                <span>Dubai Departure (05 – 10 Jan 2027)</span>
+                <span>5 Nights / 6 Days</span>
                 <span aria-hidden="true">·</span>
-                <span>Saudia Direct Flights</span>
+                <span>All-Inclusive Guided Tours</span>
               </div>
 
               <h1 className="mt-4 font-display text-[clamp(2.5rem,4.6vw,4.15rem)] font-bold leading-[1.05] tracking-tight text-white">
-                Begin 2027 Together in Madinah &amp; Makkah
+                All-Inclusive Umrah Packages from Dubai
               </h1>
 
               <p className="mt-5 max-w-[54ch] text-base leading-relaxed text-[#E7F6F4] sm:text-lg">
-                5-night guided Umrah air package from Dubai on Saudia Airlines with
+                Perform a peaceful, guided Umrah in Madinah and Makkah with your
+                family. Every package includes{' '}
+                <strong className="font-semibold text-white">return airfare from Dubai</strong>,{' '}
                 the <strong className="font-semibold text-white">Haramain High-Speed Train</strong>,{' '}
-                Umrah Visa, Rawdah assistance, and flexible{' '}
-                <strong className="font-semibold text-[#F9DC8E]">Tabby &amp; Tamara</strong>{' '}
-                installments — from{' '}
+                Umrah visa processing, Rawdah assistance, and guided Ziyarat — starting from{' '}
                 <strong className="font-mono font-semibold text-[#F9DC8E] tabular-nums">
                   AED 3,700
                 </strong>{' '}
@@ -148,7 +143,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <ul className="mt-6 grid max-w-xl grid-cols-1 gap-x-6 gap-y-2.5 text-sm text-[#EAF7F5] sm:grid-cols-2">
                 <li className="flex items-center gap-2.5">
                   <Check className="h-4 w-4 shrink-0 text-[#F4C553]" aria-hidden="true" />
-                  <span>Direct Saudia SV567 &amp; SV550</span>
+                  <span>Round-Trip Air Ticket (DXB–MED / JED–DXB)</span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Check className="h-4 w-4 shrink-0 text-[#F4C553]" aria-hidden="true" />
@@ -160,7 +155,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Check className="h-4 w-4 shrink-0 text-[#F4C553]" aria-hidden="true" />
-                  <span>Umrah Visa, Rawdah &amp; Zamzam</span>
+                  <span>Umrah Visa, Rawdah &amp; Zamzam Water</span>
                 </li>
               </ul>
 
@@ -179,7 +174,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   onClick={onInclusionsClick}
                   className="cursor-pointer text-sm font-semibold text-white underline decoration-[#F4C553] decoration-2 underline-offset-4 transition-colors hover:text-[#F9DC8E] whitespace-nowrap shrink-0"
                 >
-                  View all 8 inclusions
+                  Explore all 8 inclusions
                 </button>
               </div>
             </div>
@@ -196,7 +191,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       />
                       <div>
                         <p className="text-xs font-semibold text-[#0B6B5F]">
-                          Seat Request Saved
+                          Umrah Registration Received
                         </p>
                         <h2 className="mt-1 font-display text-2xl font-bold text-[#063337]">
                           Ref:{' '}
@@ -205,19 +200,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                           </span>
                         </h2>
                         <p className="mt-2 text-sm leading-relaxed text-[#385054]">
-                          JazakAllah Khair, {submittedInquiry.fullName}. Our Dubai desk
-                          will message{' '}
+                          JazakAllah Khair, {submittedInquiry.fullName}. Our Dubai Umrah
+                          desk will message{' '}
                           <strong className="font-semibold text-[#063337]">
                             {submittedInquiry.phone}
                           </strong>{' '}
-                          shortly with your confirmed seats and payment link.
+                          shortly with available dates and confirmation details.
                         </p>
                       </div>
                     </div>
 
                     <div className="mt-5 rounded-lg bg-[#EDF8F6] p-4 text-sm">
                       <div className="flex justify-between">
-                        <span className="text-[#385054]">Package</span>
+                        <span className="text-[#385054]">Selected Package</span>
                         <span className="font-semibold text-[#063337]">
                           {UMRAH_PACKAGES[submittedInquiry.tier].name}
                         </span>
@@ -260,10 +255,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 ) : (
                   <form onSubmit={handleQuickSubmit} noValidate>
                     <p className="text-xs font-semibold text-[#C25A2C]">
-                      05 Jan 2027 Group · Limited Seats Available
+                      Family &amp; Group Umrah Inquiry · Fast Response
                     </p>
                     <h2 className="mt-1 font-display text-2xl font-bold text-[#063337]">
-                      Register &amp; Lock Your Rate
+                      Register &amp; Get Your Quote
                     </h2>
                     <p className="mt-1 text-xs text-[#476064]">
                       Takes 30 seconds. No card charge today.
@@ -401,12 +396,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     {/* Instant Price Preview */}
                     <div className="mt-4 flex items-baseline justify-between rounded-lg border border-[#F3DFAB] bg-[#FFF8E6] px-4 py-3">
                       <div>
-                        <p className="text-xs font-medium text-[#6B4F11]">
+                        <p className="text-xs font-semibold text-[#6B4F11]">
                           Est. Total ({activeRate.label})
                         </p>
-                        <p className="text-xs text-[#8A6518] tabular-nums">
-                          4× AED {installmentAed.toLocaleString()} via{' '}
-                          {paymentMethod === 'tamara' ? 'Tamara' : 'Tabby'}
+                        <p className="text-xs text-[#8A6518]">
+                          Airfare, hotels, train &amp; visa included
                         </p>
                       </div>
                       <p className="font-mono text-lg font-bold text-[#063337] tabular-nums">
@@ -418,12 +412,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       type="submit"
                       className="mt-4 w-full cursor-pointer rounded-md bg-[#C25A2C] px-5 py-3.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#A94A20] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A5C57] whitespace-nowrap"
                     >
-                      Register My Umrah Seats
+                      Register My Umrah Inquiry
                     </button>
 
                     <div className="mt-3 flex items-center justify-center gap-1.5 text-xs text-[#476064]">
                       <ShieldCheck className="h-3.5 w-3.5 text-[#0B6B5F]" aria-hidden="true" />
-                      <span>Instant reference · Coordinator replies in 2 hours</span>
+                      <span>Instant reference · Dedicated UAE coordinator</span>
                     </div>
                   </form>
                 )}
@@ -433,27 +427,27 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </div>
       </div>
 
-      {/* Full-width 4-Column Vibrant Key Facts Strip Below Hero Split */}
+      {/* Full-width 4-Column Evergreen Key Facts Strip Below Hero Split */}
       <div className="bg-white">
         <div className="mx-auto max-w-[1200px] px-6 py-6">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className="rounded-lg border border-[#D4E8E5] border-t-4 border-t-[#0B6B5F] bg-[#F4FBF9] p-4">
-              <p className="text-xs font-bold text-[#0B6B5F]">Outbound Flight</p>
-              <p className="mt-1 font-mono text-base font-bold text-[#063337] tabular-nums">
-                05 Jan 2027 · SV567
+              <p className="text-xs font-bold text-[#0B6B5F]">Return Airfare</p>
+              <p className="mt-1 font-display text-xl font-bold text-[#063337]">
+                DXB to MED / JED
               </p>
-              <p className="mt-0.5 text-xs text-[#476064] tabular-nums">
-                DXB – MED · 11:10 – 13:20
+              <p className="mt-0.5 text-xs text-[#476064]">
+                Convenient round-trip flights included
               </p>
             </div>
 
             <div className="rounded-lg border border-[#D0E5E8] border-t-4 border-t-[#0E7F91] bg-[#F2FAFC] p-4">
-              <p className="text-xs font-bold text-[#0B6474]">Return Flight</p>
-              <p className="mt-1 font-mono text-base font-bold text-[#063337] tabular-nums">
-                10 Jan 2027 · SV550
+              <p className="text-xs font-bold text-[#0B6474]">High-Speed Rail</p>
+              <p className="mt-1 font-display text-xl font-bold text-[#063337]">
+                Haramain Train
               </p>
-              <p className="mt-0.5 text-xs text-[#476064] tabular-nums">
-                JED – DXB · 15:45 – 19:30
+              <p className="mt-0.5 text-xs text-[#476064]">
+                Fast travel between Madinah &amp; Makkah
               </p>
             </div>
 
@@ -468,12 +462,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
 
             <div className="rounded-lg border border-[#F1CBBE] border-t-4 border-t-[#C25A2C] bg-[#FDF3EE] p-4">
-              <p className="text-xs font-bold text-[#A03F1E]">Easy Installments</p>
+              <p className="text-xs font-bold text-[#A03F1E]">Complete Support</p>
               <p className="mt-1 font-display text-xl font-bold text-[#063337]">
-                Tabby &amp; Tamara
+                Visa &amp; Rawdah
               </p>
               <p className="mt-0.5 text-xs text-[#476064]">
-                4 interest-free monthly payments
+                Umrah visa, Ziyarat &amp; lecture included
               </p>
             </div>
           </div>

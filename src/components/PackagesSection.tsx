@@ -42,8 +42,6 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({
     childrenWithoutBed * activePackage.childWithoutBedAed +
     infants * activePackage.infantAed;
 
-  const installmentAed = Math.round(totalAed / 4);
-
   return (
     <section
       id="packages"
@@ -53,15 +51,15 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="text-xs font-semibold text-[#C25A2C]">
-              05 Jan – 10 Jan 2027 · 2 Nights Madinah + 3 Nights Makkah
+              5 Nights / 6 Days · 2 Nights Madinah + 3 Nights Makkah
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#063337] sm:text-4xl">
-              Compare Standard &amp; Deluxe Packages
+              Standard &amp; Deluxe Umrah Packages from Dubai
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-[#3A5357]">
-            Tap any room sharing option below to update your live quote and register
-            at your preferred rate.
+            Choose the room sharing option that fits your family or group to see
+            an instant all-inclusive AED estimate.
           </p>
         </div>
 
@@ -93,8 +91,8 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({
                           src={hotelPhoto}
                           alt={
                             isDeluxe
-                              ? 'Deluxe suite in Makkah overlooking Masjid al-Haram and the Kaaba at twilight'
-                              : 'Sunlit contemporary hotel suite in Madinah overlooking Masjid an-Nabawi'
+                              ? 'Deluxe Umrah hotel suite in Makkah overlooking Masjid al-Haram and the Kaaba at twilight'
+                              : 'Sunlit Standard Umrah hotel suite in Madinah overlooking Masjid an-Nabawi'
                           }
                           referrerPolicy="no-referrer"
                           onError={() =>
@@ -404,8 +402,8 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({
                 <p className="font-mono text-2xl font-bold text-[#F9DC8E] tabular-nums">
                   AED {totalAed.toLocaleString()}
                 </p>
-                <p className="mt-0.5 text-xs text-white/90 tabular-nums">
-                  Or 4× AED {installmentAed.toLocaleString()} via Tabby
+                <p className="mt-0.5 text-xs text-white/90">
+                  Flights, visa, hotels &amp; train included
                 </p>
               </div>
               <button
@@ -413,7 +411,7 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({
                 onClick={onProceedToBooking}
                 className="cursor-pointer rounded-md bg-[#F4C553] px-5 py-2.5 text-sm font-bold text-[#052E32] transition-colors hover:bg-[#F9D678] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white whitespace-nowrap shrink-0"
               >
-                Lock This Quote
+                Request This Quote
               </button>
             </div>
           </div>

@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { CheckCircle2, Copy, Check } from 'lucide-react';
 import {
   PackageTierId,
-  PaymentMethodId,
   RoomOccupancyId,
   UMRAH_PACKAGES,
 } from '../data/umrahPackages';
@@ -17,7 +16,6 @@ export interface SavedInquiry {
   adults: number;
   childrenWithoutBed: number;
   infants: number;
-  paymentMethod: PaymentMethodId;
   totalAed: number;
   notes: string;
   submittedAt: string;
@@ -29,7 +27,6 @@ interface BookingSectionProps {
   adults: number;
   childrenWithoutBed: number;
   infants: number;
-  paymentMethod: PaymentMethodId;
   submittedInquiry: SavedInquiry | null;
   onTierChange: (tier: PackageTierId) => void;
   onOccupancyChange: (occupancy: RoomOccupancyId) => void;
@@ -37,7 +34,6 @@ interface BookingSectionProps {
     field: 'adults' | 'childrenWithoutBed' | 'infants',
     value: number
   ) => void;
-  onPaymentMethodChange: (method: PaymentMethodId) => void;
   onSubmitInquiry: (data: {
     fullName: string;
     phone: string;
@@ -55,12 +51,10 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
   adults,
   childrenWithoutBed,
   infants,
-  paymentMethod,
   submittedInquiry,
   onTierChange,
   onOccupancyChange,
   onTravelersChange,
-  onPaymentMethodChange,
   onSubmitInquiry,
   onResetInquiry,
   onCopySummary,
@@ -81,8 +75,6 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
     adults * activeRate.priceAed +
     childrenWithoutBed * activePackage.childWithoutBedAed +
     infants * activePackage.infantAed;
-
-  const installmentAed = Math.round(totalAed / 4);
 
   const validate = (): boolean => {
     const nextErrors: Record<string, string> = {};
@@ -130,21 +122,21 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Left Column: Live Quote Summary */}
           <div className="lg:col-span-5">
-            <p className="text-xs font-semibold text-[#C25A2C]">
-              05 Jan 2027 Departure · Complete Registration
+            <p className="text-xs font-bold text-[#C25A2C]">
+              Family &amp; Group Registration · Dubai &amp; UAE
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#063337] sm:text-4xl">
-              Lock Your New Year 2027 Umrah Seats
+              Register Your Umrah Package Inquiry
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#3A5357]">
-              Complete your reservation details below. Our Dubai Umrah coordinator
-              will confirm flight availability, passport submission for the Umrah
-              Visa, and send your chosen payment link.
+              Submit your preferred package tier and group size below. Our Dubai
+              Umrah coordinator will confirm room availability, Umrah visa checklist,
+              and your personalized travel plan.
             </p>
 
             <div className="mt-8 rounded-xl border border-[#CBE0DC] bg-white p-6 shadow-sm">
-              <p className="text-xs font-semibold text-[#0B6B5F]">
-                Selected Itinerary &amp; Fare Summary
+              <p className="text-xs font-bold text-[#0B6B5F]">
+                Selected Package &amp; Estimate
               </p>
               <div className="mt-3 flex items-baseline justify-between gap-4 border-b border-[#E4ECEA] pb-4">
                 <div>
@@ -204,12 +196,9 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                   <p className="text-xs font-semibold text-[#6B4F11]">
                     Estimated Group Total
                   </p>
-                  {(paymentMethod === 'tabby' || paymentMethod === 'tamara') && (
-                    <p className="mt-0.5 text-xs font-medium text-[#8A6518] tabular-nums">
-                      4× AED {installmentAed.toLocaleString()} via{' '}
-                      {paymentMethod === 'tabby' ? 'Tabby' : 'Tamara'}
-                    </p>
-                  )}
+                  <p className="mt-0.5 text-xs text-[#8A6518]">
+                    Flights, hotels, train &amp; Umrah visa included
+                  </p>
                 </div>
                 <p className="font-mono text-2xl font-bold text-[#063337] tabular-nums">
                   AED {totalAed.toLocaleString()}
@@ -228,7 +217,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                     aria-hidden="true"
                   />
                   <div>
-                    <p className="text-xs font-semibold text-[#0B6B5F]">
+                    <p className="text-xs font-bold text-[#0B6B5F]">
                       Registration Request Received
                     </p>
                     <h3 className="mt-1 font-display text-2xl font-bold text-[#063337]">
@@ -238,21 +227,13 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                       </span>
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-[#385054]">
-                      Thank you, {submittedInquiry.fullName}. Your New Year 2027
-                      Umrah request has been saved for{' '}
+                      Thank you, {submittedInquiry.fullName}. Your Umrah package
+                      inquiry has been saved for{' '}
                       <span className="font-semibold text-[#063337]">
                         {submittedInquiry.phone}
                       </span>
-                      . Our Dubai desk will contact you with flight seat
-                      allocation and your{' '}
-                      {submittedInquiry.paymentMethod === 'full'
-                        ? 'payment link'
-                        : `${
-                            submittedInquiry.paymentMethod === 'tabby'
-                              ? 'Tabby'
-                              : 'Tamara'
-                          } installment link`}
-                      .
+                      . Our Dubai desk will reach out with available dates, hotel
+                      confirmation, and Umrah visa guidance.
                     </p>
                   </div>
                 </div>
@@ -289,9 +270,9 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                     </span>
                   </div>
                   <div>
-                    <span className="block text-xs text-[#546E71]">Flights</span>
-                    <span className="font-mono text-xs font-semibold text-[#063337] tabular-nums">
-                      05 Jan SV567 · 10 Jan SV550
+                    <span className="block text-xs text-[#546E71]">Stay Split</span>
+                    <span className="text-sm font-semibold text-[#063337]">
+                      2 Nights Madinah · 3 Nights Makkah
                     </span>
                   </div>
                 </div>
@@ -310,7 +291,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                     ) : (
                       <>
                         <Copy className="h-4 w-4" aria-hidden="true" />
-                        <span>Copy Booking Summary</span>
+                        <span>Copy Inquiry Summary</span>
                       </>
                     )}
                   </button>
@@ -514,47 +495,18 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                   </div>
 
                   <div className="sm:col-span-2">
-                    <span className="block text-xs font-semibold text-[#063337]">
-                      Preferred Payment Method
-                    </span>
-                    <div className="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-                      {(
-                        [
-                          { id: 'full', label: 'Full Payment' },
-                          { id: 'tabby', label: 'Tabby (4×)' },
-                          { id: 'tamara', label: 'Tamara (Split)' },
-                        ] as { id: PaymentMethodId; label: string }[]
-                      ).map((opt) => (
-                        <button
-                          key={opt.id}
-                          type="button"
-                          onClick={() => onPaymentMethodChange(opt.id)}
-                          aria-pressed={paymentMethod === opt.id}
-                          className={`cursor-pointer rounded-md border px-3.5 py-2.5 text-sm font-semibold transition-colors whitespace-nowrap ${
-                            paymentMethod === opt.id
-                              ? 'border-[#0A5C57] bg-[#0A5C57] text-white'
-                              : 'border-[#C6D8D6] bg-white text-[#063337] hover:border-[#0A5C57]'
-                          }`}
-                        >
-                          {opt.label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="sm:col-span-2">
                     <label
                       htmlFor="booking-notes"
                       className="block text-xs font-semibold text-[#063337]"
                     >
-                      Optional Notes (family room preference, wheelchair assistance)
+                      Preferred Travel Window &amp; Notes (optional)
                     </label>
                     <textarea
                       id="booking-notes"
                       rows={2}
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
-                      placeholder="Any special requests for your group..."
+                      placeholder="e.g. Preferred month, family room request, wheelchair assistance..."
                       className="mt-1.5 w-full rounded-md border border-[#C6D8D6] bg-white px-3.5 py-2.5 text-sm text-[#063337] placeholder:text-[#849B9E] focus:border-[#0A5C57] focus:outline-none"
                     />
                   </div>
@@ -562,13 +514,13 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
 
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <p className="text-xs font-medium text-[#476064]">
-                    No card charge now · Seat confirmation within 2 hours
+                    No card charge now · Fast response from our Dubai desk
                   </p>
                   <button
                     type="submit"
                     className="cursor-pointer rounded-md bg-[#C25A2C] px-7 py-3.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#A94A20] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A5C57] whitespace-nowrap shrink-0"
                   >
-                    Confirm Registration Request
+                    Submit Registration Request
                   </button>
                 </div>
               </form>

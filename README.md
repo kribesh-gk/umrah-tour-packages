@@ -1,6 +1,6 @@
-# Al-Manar Umrah — New Year 2027 Landing Page
+# Al-Manar Umrah — Umrah Packages from Dubai Landing Page
 
-Landing page for New Year 2027 Umrah Air Packages departing Dubai (`05 Jan – 10 Jan 2027`) via Saudia Airlines.
+All-inclusive 5-night Umrah packages from Dubai & the UAE covering 2 nights in Madinah, 3 nights in Makkah, Haramain High-Speed Train, Umrah visa, and guided Ziyarat.
 
 ## Local Development
 
@@ -9,16 +9,28 @@ npm install
 npm run dev
 ```
 
-## Production Build
+## Build
 
 ```bash
 npm run build
-npm run preview
 ```
 
-## Deploying to GitHub Pages
+To refresh the pre-built GitHub Pages folder (`docs/`):
 
-1. Push/sync this repository to GitHub (make sure `.github/workflows/deploy.yml` is included).
-2. In your GitHub repository, open **Settings → Pages**.
-3. Under **Build and deployment → Source**, choose **GitHub Actions** (do **not** choose *Deploy from a branch*, which serves raw `/src/main.tsx` and shows a blank page).
-4. Open the **Actions** tab and wait for **Deploy to GitHub Pages** to turn green.
+```bash
+npm run build:pages
+```
+
+## Deploying to GitHub Pages (Choose One)
+
+### Option A — Deploy from `/docs` (Instant, No Build Needed)
+1. Push/sync this repository to GitHub.
+2. Open **Settings → Pages** in your GitHub repository.
+3. Under **Build and deployment → Source**, pick **Deploy from a branch**.
+4. Select branch **`main`** (or your default branch) and folder **`/docs`** (do **not** pick `/ (root)` — `/ (root)` serves raw `/src/main.tsx` which always shows a blank page).
+5. Click **Save**.
+
+### Option B — Deploy via GitHub Actions
+1. Open **Settings → Pages** in your GitHub repository.
+2. Under **Build and deployment → Source**, pick **GitHub Actions**.
+3. Open the **Actions** tab and verify **Deploy to GitHub Pages** finishes green.

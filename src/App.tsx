@@ -15,12 +15,11 @@ import { Footer } from './components/Footer';
 import {
   CAMPAIGN_META,
   PackageTierId,
-  PaymentMethodId,
   RoomOccupancyId,
   UMRAH_PACKAGES,
 } from './data/umrahPackages';
 
-const STORAGE_KEY = 'umrah_2027_last_inquiry';
+const STORAGE_KEY = 'umrah_dubai_last_inquiry';
 
 export default function App() {
   const [selectedTier, setSelectedTier] = useState<PackageTierId>('deluxe');
@@ -29,7 +28,6 @@ export default function App() {
   const [adults, setAdults] = useState<number>(2);
   const [childrenWithoutBed, setChildrenWithoutBed] = useState<number>(0);
   const [infants, setInfants] = useState<number>(0);
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethodId>('tabby');
   const [submittedInquiry, setSubmittedInquiry] = useState<SavedInquiry | null>(
     null
   );
@@ -73,11 +71,6 @@ export default function App() {
     if (field === 'infants') setInfants(value);
   };
 
-  const handleSelectPaymentFromFaq = (method: 'tabby' | 'tamara') => {
-    setPaymentMethod(method);
-    scrollToSection('reserve');
-  };
-
   const handleCreateInquiry = (data: {
     fullName: string;
     phone: string;
@@ -94,7 +87,7 @@ export default function App() {
 
     const randomCode = Math.floor(1000 + Math.random() * 9000);
     const inquiry: SavedInquiry = {
-      referenceId: `UMR27-${randomCode}`,
+      referenceId: `UMR-${randomCode}`,
       fullName: data.fullName,
       phone: data.phone,
       email: data.email,
@@ -103,7 +96,6 @@ export default function App() {
       adults,
       childrenWithoutBed,
       infants,
-      paymentMethod,
       totalAed,
       notes: data.notes ?? '',
       submittedAt: new Date().toLocaleDateString('en-GB', {
@@ -137,11 +129,11 @@ export default function App() {
       pkg.rates.find((r) => r.id === submittedInquiry.occupancy) ?? pkg.rates[0];
     const text = [
       `Ref: ${submittedInquiry.referenceId}`,
-      `Campaign: ${CAMPAIGN_META.campaignTitle} (05–10 Jan 2027)`,
-      `Package: ${pkg.name} - ${rate.label}`,
+      `Package: ${CAMPAIGN_META.campaignTitle}`,
+      `Tier: ${pkg.name} - ${rate.label}`,
       `Hotels: ${pkg.hotels.madinah} (Madinah) & ${pkg.hotels.makkah} (Makkah)`,
+      `Stay: 2 Nights Madinah + 3 Nights Makkah`,
       `Travelers: ${submittedInquiry.adults} Adults, ${submittedInquiry.childrenWithoutBed} Child (No Bed), ${submittedInquiry.infants} Infants`,
-      `Payment Preference: ${submittedInquiry.paymentMethod.toUpperCase()}`,
       `Estimated Total: AED ${submittedInquiry.totalAed.toLocaleString()}`,
       `Guest: ${submittedInquiry.fullName} (${submittedInquiry.phone})`,
     ].join('\n');
@@ -171,7 +163,6 @@ export default function App() {
           adults={adults}
           childrenWithoutBed={childrenWithoutBed}
           infants={infants}
-          paymentMethod={paymentMethod}
           submittedInquiry={submittedInquiry}
           onTierChange={setSelectedTier}
           onAdultsChange={(val) => handleUpdateTravelers('adults', val)}
@@ -198,12 +189,7 @@ export default function App() {
 
         <DayByDayAndStories onReserveClick={() => scrollToSection('reserve')} />
 
-        <PaymentAndFaq
-          selectedTier={selectedTier}
-          selectedOccupancy={selectedOccupancy}
-          onSelectPayment={handleSelectPaymentFromFaq}
-          onReserveClick={() => scrollToSection('reserve')}
-        />
+        <PaymentAndFaq onReserveClick={() => scrollToSection('reserve')} />
 
         <BookingSection
           selectedTier={selectedTier}
@@ -211,12 +197,10 @@ export default function App() {
           adults={adults}
           childrenWithoutBed={childrenWithoutBed}
           infants={infants}
-          paymentMethod={paymentMethod}
           submittedInquiry={submittedInquiry}
           onTierChange={setSelectedTier}
           onOccupancyChange={setSelectedOccupancy}
           onTravelersChange={handleUpdateTravelers}
-          onPaymentMethodChange={setPaymentMethod}
           onSubmitInquiry={handleCreateInquiry}
           onResetInquiry={handleResetInquiry}
           onCopySummary={handleCopySummary}

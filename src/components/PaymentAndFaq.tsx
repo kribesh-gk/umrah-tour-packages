@@ -1,118 +1,118 @@
 import React, { useState } from 'react';
-import { ArrowRight, ChevronDown, CreditCard } from 'lucide-react';
+import { ArrowRight, BookOpen, ChevronDown } from 'lucide-react';
 import {
   FAQ_ITEMS,
   PILGRIM_IMAGES,
-  PackageTierId,
-  RoomOccupancyId,
-  UMRAH_PACKAGES,
+  SEO_GUIDE_TOPICS,
 } from '../data/umrahPackages';
 
 interface PaymentAndFaqProps {
-  selectedTier: PackageTierId;
-  selectedOccupancy: RoomOccupancyId;
-  onSelectPayment: (method: 'tabby' | 'tamara') => void;
   onReserveClick: () => void;
 }
 
 export const PaymentAndFaq: React.FC<PaymentAndFaqProps> = ({
-  selectedTier,
-  selectedOccupancy,
-  onSelectPayment,
   onReserveClick,
 }) => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const [bannerImgError, setBannerImgError] = useState(false);
 
-  const pkg = UMRAH_PACKAGES[selectedTier];
-  const rate =
-    pkg.rates.find((r) => r.id === selectedOccupancy) ?? pkg.rates[0];
-  const perInstallment = Math.round(rate.priceAed / 4);
+  const topicTopAccents = [
+    'border-t-4 border-t-[#0B6B5F] bg-[#F2FBF9]',
+    'border-t-4 border-t-[#D99A1E] bg-[#FFFAF0]',
+    'border-t-4 border-t-[#0E7F91] bg-[#F0FAFC]',
+    'border-t-4 border-t-[#C25A2C] bg-[#FDF4F0]',
+  ];
 
   return (
     <>
+      {/* SEO Keyword-Oriented Complete Umrah Guide for UAE Pilgrims */}
+      <section
+        id="guide"
+        className="border-b border-[#DCEBE8] bg-white"
+      >
+        <div className="mx-auto max-w-[1200px] px-6 py-14 lg:py-20">
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#0B6B5F]">
+              <BookOpen className="h-4 w-4" aria-hidden="true" />
+              <span>Complete UAE Pilgrim Guide</span>
+            </div>
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#063337] sm:text-4xl">
+              Planning Your Umrah Package from Dubai &amp; the UAE
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#3A5357] sm:text-base">
+              Everything families, seniors, and first-time pilgrims need to know
+              about booking an all-inclusive Makkah and Madinah Umrah package with
+              return airfare, Haramain High-Speed Train, Umrah visa, and guided
+              Ziyarat tours.
+            </p>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+            {SEO_GUIDE_TOPICS.map((topic, idx) => (
+              <article
+                key={topic.number}
+                className={`rounded-xl border border-[#E2ECE9] p-6 shadow-sm ${
+                  topicTopAccents[idx % topicTopAccents.length]
+                }`}
+              >
+                <p className="text-xs font-semibold text-[#546E71]">
+                  {topic.number}. · {topic.keywords}
+                </p>
+                <h3 className="mt-2 font-display text-2xl font-bold leading-snug text-[#063337]">
+                  {topic.title}
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#385054]">
+                  {topic.body}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Expanded SEO FAQ Section */}
       <section
         id="faq"
         className="border-b border-[#DCEBE8] bg-gradient-to-b from-[#EDF8F6] to-[#FFFBF2]"
       >
         <div className="mx-auto max-w-[1200px] px-6 py-14 lg:py-20">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-            {/* Tabby & Tamara Flexible Payment Block */}
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-5">
-              <div className="rounded-xl border border-[#DCE5E2] bg-white p-6 shadow-sm sm:p-8">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#0B6B5F]">
-                  <CreditCard className="h-4 w-4" aria-hidden="true" />
-                  <span>Flexible Installment Plans</span>
-                </div>
+              <p className="text-xs font-bold text-[#C25A2C]">
+                Frequently Asked Questions
+              </p>
+              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#063337] sm:text-4xl">
+                Umrah Packages, Visa &amp; Hotel Details
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[#3A5357]">
+                Clear answers about our Standard and Deluxe Umrah packages from
+                Dubai, room sharing rates for adults and children, Umrah visa
+                assistance, Rawdah scheduling, and Haramain High-Speed Train travel.
+              </p>
 
-                <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#063337]">
-                  We Are Now Accepting Tabby &amp; Tamara
-                </h2>
-
-                <p className="mt-3 text-sm leading-relaxed text-[#385054]">
-                  Book your New Year 2027 seats today without paying the full lump
-                  sum upfront. Split your {pkg.name} ({rate.label}) fare of{' '}
-                  <strong className="font-semibold text-[#063337] tabular-nums">
-                    AED {rate.priceAed.toLocaleString()}
-                  </strong>{' '}
-                  into 4 interest-free monthly payments of{' '}
-                  <strong className="font-semibold text-[#0B6B5F] tabular-nums">
-                    AED {perInstallment.toLocaleString()}
-                  </strong>{' '}
-                  per adult.
-                </p>
-
-                <div className="mt-6 grid grid-cols-2 gap-4 border-t border-[#E4ECEA] pt-6">
-                  <button
-                    type="button"
-                    onClick={() => onSelectPayment('tabby')}
-                    className="cursor-pointer rounded-lg border border-[#72D4C6] bg-[#E8FAF7] px-4 py-3.5 text-left transition-colors hover:border-[#0A5C57] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A5C57]"
-                  >
-                    <span className="block font-sans text-lg font-extrabold tracking-tight text-[#084D45]">
-                      tabby
-                    </span>
-                    <span className="mt-0.5 block text-xs font-medium text-[#215B54]">
-                      4 interest-free payments
-                    </span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => onSelectPayment('tamara')}
-                    className="cursor-pointer rounded-lg border border-[#F0B8A4] bg-[#FEF0EB] px-4 py-3.5 text-left transition-colors hover:border-[#C25A2C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C25A2C]"
-                  >
-                    <span className="block font-sans text-lg font-extrabold tracking-tight text-[#9E3F1C]">
-                      tamara
-                    </span>
-                    <span className="mt-0.5 block text-xs font-medium text-[#703C2A]">
-                      Split monthly with ease
-                    </span>
-                  </button>
-                </div>
+              <div className="mt-6 overflow-hidden rounded-xl border border-[#CBE0DC] bg-white shadow-sm">
+                <img
+                  src={PILGRIM_IMAGES.rawdahArches}
+                  alt="Ornate sunlit emerald and gold archways inside a peaceful mosque courtyard in Madinah."
+                  referrerPolicy="no-referrer"
+                  className="aspect-[4/3] w-full object-cover"
+                />
               </div>
             </div>
 
-            {/* FAQ Accordion */}
             <div className="lg:col-span-7">
-              <p className="text-xs font-semibold text-[#C25A2C]">
-                Frequently Asked Questions
-              </p>
-              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#063337]">
-                Important Trip Details Before You Book
-              </h2>
-
-              <div className="mt-6 divide-y divide-[#DCE5E2] border-y border-[#DCE5E2]">
+              <div className="divide-y divide-[#DCE5E2] rounded-xl border border-[#DCE5E2] bg-white px-6 shadow-sm sm:px-8">
                 {FAQ_ITEMS.map((item, idx) => {
                   const isOpen = openIndex === idx;
                   return (
-                    <div key={item.question} className="py-4">
+                    <div key={item.question} className="py-5">
                       <button
                         type="button"
                         aria-expanded={isOpen}
                         onClick={() => setOpenIndex(isOpen ? null : idx)}
-                        className="flex w-full cursor-pointer items-center justify-between gap-4 py-1 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D99A1E]"
+                        className="flex w-full cursor-pointer items-center justify-between gap-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D99A1E]"
                       >
-                        <span className="text-base font-semibold text-[#063337]">
+                        <span className="text-base font-bold text-[#063337]">
                           {item.question}
                         </span>
                         <ChevronDown
@@ -153,16 +153,16 @@ export const PaymentAndFaq: React.FC<PaymentAndFaqProps> = ({
         />
         <div className="relative mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-6 px-6 py-14 md:flex-row md:items-center">
           <div className="max-w-xl text-white">
-            <p className="text-xs font-semibold text-[#F9DC8E]">
-              05 Jan – 10 Jan 2027 · Saudia Group Allocation
+            <p className="text-xs font-bold text-[#F9DC8E]">
+              All-Inclusive 5-Night Umrah Packages from Dubai &amp; UAE
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">
-              Reserve Your Family&apos;s New Year 2027 Umrah Today
+              Begin Your Family&apos;s Sacred Umrah Journey
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[#E4F5F3]">
-              Lock your rate starting at AED 3,700 per adult with zero upfront card
-              charge. Confirm seats and choose Tabby or Tamara once our coordinator
-              reaches out.
+              Register your interest today with rates starting from AED 3,700 per
+              adult — including return airfare, Madinah &amp; Makkah hotels, Haramain
+              High-Speed Train, Umrah visa, and guided Ziyarat.
             </p>
           </div>
           <button

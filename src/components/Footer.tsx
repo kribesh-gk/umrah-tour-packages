@@ -10,7 +10,7 @@ export const Footer: React.FC = () => {
               Al-Manar Umrah
             </p>
             <p className="mt-1 text-xs text-[#C7E0DD]">
-              New Year 2027 Umrah Air Packages · Dubai Departure (05 Jan – 10 Jan 2027)
+              All-Inclusive Umrah Packages from Dubai &amp; UAE · Madinah &amp; Makkah
             </p>
           </div>
 
@@ -34,10 +34,10 @@ export const Footer: React.FC = () => {
               Inclusions
             </a>
             <a
-              href="#stories"
+              href="#guide"
               className="hover:text-[#F9DC8E] transition-colors whitespace-nowrap"
             >
-              Stories
+              Umrah Guide
             </a>
             <a
               href="#faq"
@@ -56,10 +56,10 @@ export const Footer: React.FC = () => {
 
         <div className="mt-8 flex flex-col gap-2 border-t border-white/15 pt-6 text-xs text-[#B6D3D0] sm:flex-row sm:items-center sm:justify-between">
           <p>
-            Saudia SV567 (DXB–MED) &amp; SV550 (JED–DXB) · Haramain Train Included ·
-            Breakfast Not Included
+            Return Airfare Included · Haramain High-Speed Train Included · Breakfast
+            Not Included
           </p>
-          <p>Tabby &amp; Tamara Accepted · Terms &amp; Visa Conditions Apply</p>
+          <p>Umrah Visa &amp; Rawdah Assistance · Terms &amp; Visa Conditions Apply</p>
         </div>
       </div>
     </footer>

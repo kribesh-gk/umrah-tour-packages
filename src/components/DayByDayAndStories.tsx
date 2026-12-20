@@ -13,25 +13,21 @@ interface DayByDayAndStoriesProps {
 const ACCENT_STYLES = {
   emerald: {
     bar: 'from-[#075E54] to-[#128C7E]',
-    label: 'text-[#0A6B5F]',
     border: 'border-[#BFE3DC]',
     surface: 'bg-[#F2FBF9]',
   },
   gold: {
     bar: 'from-[#C28412] to-[#EAB338]',
-    label: 'text-[#8E5F09]',
     border: 'border-[#F2DDA2]',
     surface: 'bg-[#FFFAF0]',
   },
   teal: {
     bar: 'from-[#0B5C6B] to-[#148A9E]',
-    label: 'text-[#0B6474]',
     border: 'border-[#B8DFE6]',
     surface: 'bg-[#F0FAFC]',
   },
   coral: {
     bar: 'from-[#BA4B25] to-[#DF764E]',
-    label: 'text-[#A03F1E]',
     border: 'border-[#F1CBBE]',
     surface: 'bg-[#FDF4F0]',
   },
@@ -47,7 +43,32 @@ export const DayByDayAndStories: React.FC<DayByDayAndStoriesProps> = ({
 
   return (
     <>
-      {/* Colorful 6-Day / 5-Night Illustrated Itinerary */}
+      {/* Vibrant Makkah Clock Tower Sunrise Panoramic Banner */}
+      <section className="relative overflow-hidden bg-[#052E32]">
+        {!imgErrors.makkahSunrise && (
+          <img
+            src={PILGRIM_IMAGES.makkahSunrise}
+            alt="Vibrant sunrise over Masjid al-Haram and the Makkah Clock Tower with glowing turquoise, coral, and saffron skies."
+            referrerPolicy="no-referrer"
+            onError={() => markError('makkahSunrise')}
+            className="h-[280px] w-full object-cover object-center sm:h-[340px]"
+          />
+        )}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#042D32]/85 via-[#074F52]/45 to-[#8A4E10]/45"
+        />
+        <div className="absolute inset-0 mx-auto flex max-w-[1200px] flex-col justify-end px-6 pb-8 text-white">
+          <p className="text-xs font-bold tracking-wide text-[#F9DC8E]">
+            Guided Umrah Tours from Dubai, Sharjah &amp; Abu Dhabi
+          </p>
+          <h2 className="mt-1.5 font-display text-3xl font-bold tracking-tight sm:text-5xl">
+            Every Step of Your 6-Day Pilgrimage
+          </h2>
+        </div>
+      </section>
+
+      {/* Colorful 6-Day / 5-Night Illustrated Itinerary (No Dates) */}
       <section
         id="itinerary"
         className="border-b border-[#DCEBE8] bg-gradient-to-b from-[#FFF9EE] via-[#FFFFFF] to-[#EDF9F6]"
@@ -56,14 +77,14 @@ export const DayByDayAndStories: React.FC<DayByDayAndStoriesProps> = ({
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
               <p className="text-xs font-bold text-[#C25A2C]">
-                05 Jan – 10 Jan 2027 · Full 6-Day Journey
+                5 Nights / 6 Days · Complete Makkah &amp; Madinah Itinerary
               </p>
               <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#063337] sm:text-4xl">
-                Every Moment Thoughtfully Planned for You
+                Every Day Thoughtfully Planned for Your Family
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#385054] sm:text-base">
-                From your warm welcome at Dubai International to your farewell Tawaf
-                in Makkah, see exactly what awaits your family each day.
+                Explore how our balanced 6-day itinerary maximizes time for prayer
+                in Masjid an-Nabawi and Masjid al-Haram without rushed transfers.
               </p>
             </div>
             <button
@@ -71,7 +92,7 @@ export const DayByDayAndStories: React.FC<DayByDayAndStoriesProps> = ({
               onClick={onReserveClick}
               className="cursor-pointer inline-flex items-center gap-2 self-start rounded-md bg-[#0A5C57] px-5 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#0D756F] md:self-auto whitespace-nowrap shrink-0"
             >
-              <span>Join This Departure</span>
+              <span>Request Availability</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
@@ -97,8 +118,8 @@ export const DayByDayAndStories: React.FC<DayByDayAndStoriesProps> = ({
                           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                         />
                         <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-4">
-                          <p className="font-mono text-xs font-bold text-[#F9DC8E] tabular-nums">
-                            {item.day} · {item.date}
+                          <p className="font-mono text-xs font-bold text-[#F9DC8E]">
+                            {item.day}
                           </p>
                           <p className="text-sm font-semibold text-white">
                             {item.city}
@@ -137,8 +158,8 @@ export const DayByDayAndStories: React.FC<DayByDayAndStoriesProps> = ({
       >
         <div className="mx-auto max-w-[1200px] px-6 py-14 lg:py-20">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
-            {/* Square Family Portrait */}
-            <div className="lg:col-span-5">
+            {/* Stacked Colorful Family Visuals */}
+            <div className="space-y-5 lg:col-span-5">
               <div className="overflow-hidden rounded-2xl border-2 border-[#F4C553]/60 bg-[#0A4A52] shadow-2xl">
                 {!imgErrors.familyPortrait ? (
                   <img
@@ -156,9 +177,18 @@ export const DayByDayAndStories: React.FC<DayByDayAndStoriesProps> = ({
                   </div>
                 )}
               </div>
-              <p className="mt-3 text-center text-xs font-medium text-[#D8EFEC]">
-                Multi-generational families · First-time pilgrims · Guided group care
-              </p>
+
+              <div className="overflow-hidden rounded-xl border border-white/25 bg-[#0A4A52] shadow-lg">
+                {!imgErrors.familyMadinahSmiles ? (
+                  <img
+                    src={PILGRIM_IMAGES.familyMadinahSmiles}
+                    alt="Joyful Muslim parents and children in emerald, cream, and terracotta attire walking past date palms and sunlit white marble arches in Madinah."
+                    referrerPolicy="no-referrer"
+                    onError={() => markError('familyMadinahSmiles')}
+                    className="aspect-[4/3] w-full object-cover object-center"
+                  />
+                ) : null}
+              </div>
             </div>
 
             {/* 3 Attributable Pilgrim Stories */}
@@ -167,7 +197,7 @@ export const DayByDayAndStories: React.FC<DayByDayAndStoriesProps> = ({
                 Trusted by Families Across Dubai, Sharjah &amp; Abu Dhabi
               </p>
               <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                Warm Memories That Last a Lifetime
+                Heartfelt Stories from UAE Pilgrims
               </h2>
 
               <div className="mt-8 space-y-5">
